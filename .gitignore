@@ -1,0 +1,15 @@
+*.exe
+log.txt
+selftest*.txt
+stucktest.txt
+watchdog.txt
+*.wav
+
+# Local build output and working files
+/build/
+*.orig.cs
+*.orig
+/job.md
+/_codex_in.md
+/last.md
+/report.md
