@@ -1,5 +1,19 @@
 # voice-hold
 
+![Hold the right mouse button to talk, release to send](docs/demo.svg)
+
+## Quick install with Claude Code
+
+Paste this into Claude Code (or another coding agent) on the Windows PC:
+
+```text
+Install https://github.com/IFD-OCO/voice-hold on this PC. Follow AGENTS.md in that repository.
+```
+
+It downloads the project, builds it, runs the self-test, and starts it. The steps it follows are in [AGENTS.md](AGENTS.md).
+
+## What it does
+
 Hold the **right mouse button** over the Claude desktop app for **0.5 seconds** to start dictation. **Release to send.** To review the text first, move the pointer over Claude's microphone button and release there.
 
 Claude's desktop app has no dedicated dictation hotkey. This small Windows utility gives you a mouse shortcut to Claude's own microphone button. It runs in the background with no window or tray icon.
@@ -21,7 +35,9 @@ Enter submits the **whole draft**, including anything already in the editor.
 
 ## Install or update
 
-Keep the project in a writable folder you plan to keep. Open PowerShell in the project root and run
+Download the project with `git clone https://github.com/IFD-OCO/voice-hold` or **Code → Download ZIP** on GitHub, and keep it in a writable folder outside `AppData`, such as `%USERPROFILE%\voice-hold`. The program runs from this folder. No prebuilt `.exe` is distributed: the installer builds it on your PC from the source here.
+
+Open PowerShell in the project folder (in File Explorer, type `powershell` in the address bar) and run
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\src\install.ps1
@@ -66,7 +82,13 @@ Claude handles the audio. Voice-hold reads the editor to detect changes and does
 
 Windows 10／11（x64）の Claude デスクトップアプリ用です。Claude の画面で右ボタンを **0.5秒** 押し続けると音声入力が始まります。離すと、文字が入ってから入力欄の全文を送信します。**送信せずに確認するには、マイクボタンの上で離してください。** 短く押すと通常の右クリックになります。
 
-上の PowerShell コマンドで導入できます。停止は `stop.ps1`、自動起動の解除と停止は `uninstall.ps1` です。Claude の更新後にボタンが見つからないときは、`src\log.txt` の `mic-like names` を確認してください。英語表示のボタン名（Dictation など）はアプリ内の文字列から取って試験に入れていますが、実際の英語画面ではまだ試していません。
+いちばん簡単な入れ方は、Claude Code に次の1行を貼ることです。
+
+```text
+https://github.com/IFD-OCO/voice-hold をこの PC に入れて。リポジトリの AGENTS.md の手順どおりに。
+```
+
+自分で入れる場合は、上の Install の PowerShell コマンドを使います。停止は `stop.ps1`、自動起動の解除と停止は `uninstall.ps1` です。Claude の更新後にボタンが見つからないときは、`src\log.txt` の `mic-like names` を確認してください。英語表示のボタン名（Dictation など）はアプリ内の文字列から取って試験に入れていますが、実際の英語画面ではまだ試していません。
 
 ## Updates
 
